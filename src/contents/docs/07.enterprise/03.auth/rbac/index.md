@@ -274,7 +274,16 @@ The key attributes are:
 - `monitoring-window`: Defines the period during which failed login attempts are counted before triggering a lock.
 - `lock-duration`: Defines how long the account remains locked.
 
-With the configuration above, a user gets 10 failed login attempts in a 5-minute window before lockout. They must wait 30 minutes, be unlocked by an Admin, or reset their password using the Forgot Password link. An Instance Owner can also unlock a user manually from the user's detail page.
+With the configuration above, a user gets 10 failed login attempts in a 5-minute window before lockout. They must wait 30 minutes or reset their password using the Forgot Password link.
+
+## User personal information
+
+A user's personal information is managed by the user, never by an Admin or an Instance Owner. The user's detail page in **Instance Owner → Instance IAM → Users** shows the email, first name, and last name as read-only, next to the access an Admin manages: tenants, groups, roles, and the invitation status.
+
+- **Basic authentication users** edit their first name, last name, and email from their profile (user avatar, bottom-left of the UI).
+- **SSO and SCIM users** cannot edit them, because they are managed by the identity provider. Their profile shows the fields as read-only, and the API rejects an update with a `403` response.
+
+The profile also lists the sign-in methods of the user and the status of each invitation.
 
 ## Change password
 
@@ -291,13 +300,11 @@ kestra:
           window: PT1H         # Time window during which password reset requests are counted for rate limiting
 ```
 
-### Reset a password as an Instance Owner
+### Reset a forgotten password
 
-Users can reset their password via the Forgot Password link on the login page. An Instance Owner can also reset a user's password from the User Edit page at **Instance Owner → Instance IAM → Users**.
+Users can reset their password via the Forgot Password link on the login page. Passwords are managed by the users themselves: an Instance Owner cannot set or reset a user's password from the user's detail page.
 
 ![Reset Password](./forgot-password.png)
-
-![Instance Owner Change Password](./create-user-password.png)
 
 ## RBAC design notes
 
